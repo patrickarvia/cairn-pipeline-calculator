@@ -94,3 +94,145 @@ footer a { color: var(--ink); text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   button, a, .track i { transition: none; }
 }
+
+
+/* Cairn premium visual alignment, December 2026.
+   Shared brand language with Pipeline Analyzer, calculator-specific layout retained. */
+:root {
+  --midnight: #0b1d20;
+  --ink: #13272b;
+  --muted: #56686a;
+  --orange: #eab569;
+  --paper: #f5f2eb;
+  --surface: #fcfaf6;
+  --line: #dfddd5;
+  --teal: #136b65;
+  background: var(--paper);
+}
+body { background: var(--paper); font-feature-settings: "kern" 1; }
+.shell { width: min(1160px, calc(100% - 48px)); padding: 24px 0 54px; }
+.hero {
+  isolation: isolate; position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 182px minmax(0, 1fr); gap: 26px;
+  min-height: 224px; padding: 35px 42px; margin-bottom: 20px;
+  border: 1px solid #233b3b; border-radius: 22px;
+  background: linear-gradient(115deg, #081b1e 0%, #11282c 57%, #162d30 100%);
+  box-shadow: 0 16px 30px rgba(12, 28, 30, .075);
+}
+.hero::before {
+  content: ""; position: absolute; left: 42px; top: 25px;
+  height: 2px; width: 43px; background: var(--orange);
+}
+.hero > .brand, .hero > .hero-copy { position: relative; z-index: 1; }
+.hero > .brand {
+  display: block; align-self: start; padding-top: 17px; margin: 0;
+  font-size: 12px; font-weight: 750; letter-spacing: .19em;
+  color: var(--orange); white-space: nowrap; text-decoration: none;
+}
+.hero > .brand::after { display: none; }
+.hero > .brand:hover { color: #fbd099; }
+.hero-copy { min-width: 0; max-width: 720px; }
+.hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(38px, 4.3vw, 52px); font-weight: 500;
+  line-height: 1.07; letter-spacing: -.045em; color: #f8f5ec;
+  margin: 0;
+}
+.hero p {
+  max-width: 605px; margin: 12px 0 0;
+  color: #d2dcda; font-size: 15px; line-height: 1.6;
+  text-wrap: pretty;
+}
+.hero-art {
+  position: absolute; z-index: 0; inset: 0 0 0 auto;
+  width: 50%; opacity: .88; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 36%);
+  mask-image: linear-gradient(90deg, transparent, black 36%);
+}
+.hero-art svg { display: block; width: 100%; height: 100%; }
+
+.workspace {
+  grid-template-columns: minmax(0, 1.45fr) minmax(330px, .85fr);
+  align-items: start; gap: 18px;
+}
+.card { border-radius: 20px; padding: 29px 30px; }
+.evidence {
+  background: linear-gradient(145deg, #fffefa 0%, #fcfaf6 100%);
+  border: 1px solid #dfddd5;
+  box-shadow: 0 11px 25px rgba(18, 34, 35, .035);
+}
+.evidence h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px; font-weight: 600; line-height: 1.18;
+  letter-spacing: -.03em; margin-top: 8px;
+}
+.evidence .eyebrow { color: #85622f; font-weight: 750; letter-spacing: .14em; }
+.helper { color: #5c6d6e; font-size: 13px; line-height: 1.65; margin: 13px 0 28px; }
+#reset {
+  background: #fffefa; border-color: #dedad1;
+  color: #425356; border-radius: 8px; padding: 9px 13px;
+  box-shadow: 0 1px 2px rgba(12, 28, 30, .03);
+}
+#reset:hover { background: #f1f0ea; border-color: #b9c3bd; }
+.group { margin-top: 27px; }
+.group-title { font-size: 11px; letter-spacing: .11em; font-weight: 730; color: #657575; }
+.group-title::before { width: 17px; height: 2px; border-radius: 2px; }
+.signal { padding: 19px 0; }
+.signal-name { font-size: 15px; font-weight: 650; color: #1a2d30; }
+.signal-desc { color: #647475; font-size: 13px; line-height: 1.55; }
+.seg { border-color: #e1ded6; background: #f1eee8; border-radius: 11px; gap: 3px; }
+.choice { min-height: 42px; font-size: 12px; border-radius: 8px; }
+.choice.active[data-value="0"] { background: #fcfaf6; border-color: #d3cec3; }
+.choice.active[data-value="2"] { background: #f9dfbc; border-color: #d2a76e; }
+.choice.active[data-value="3"] { background: #136b65; border-color: #136b65; }
+button:focus-visible, a:focus-visible { outline-color: #b98d56; }
+.scorecard {
+  background: linear-gradient(160deg, #10292c 0%, #081a1e 100%);
+  border: 1px solid #213a3d; box-shadow: 0 16px 36px rgba(12, 28, 30, .095);
+  border-radius: 20px;
+}
+.scorecard .eyebrow { color: var(--orange); letter-spacing: .16em; }
+.score b { font-weight: 550; font-size: clamp(70px, 6vw, 86px); }
+.score span { color: #aabdbb; }
+.track { height: 5px; background: #2b4143; margin-top: 21px; margin-bottom: 26px; }
+.readout { border-top-color: #314346; }
+.readout .mini, .scorecard .mini { letter-spacing: .14em; color: #a8bab8; }
+.readout p { font-size: 15px; line-height: 1.65; color: #e5e7e2; }
+.results { gap: 16px; }
+.results > div { border-top-width: 1px; }
+.results h3 { font-size: 12px; }
+.results ul { font-size: 12px; color: #c0cbc8; line-height: 1.75; }
+.focus {
+  background: #f7ead6; border: 1px solid #eddec9; border-left: 3px solid var(--orange);
+  border-radius: 11px; padding: 18px;
+}
+.focus p { font-size: 14px; line-height: 1.6; }
+.focus .mini { color: #795523; }
+footer {
+  border-top: 1px solid #dcd8ce; margin-top: 28px; padding-top: 17px;
+  color: #657476; font-size: 11px;
+}
+@media (max-width: 930px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .scorecard { position: static; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 11px; padding: 32px; }
+  .hero::before { left: 32px; }
+  .hero > .brand { padding-top: 6px; }
+  .hero-art { width: 56%; opacity: .53; }
+}
+@media (max-width: 600px) {
+  .shell { width: calc(100% - 28px); padding: 16px 0 40px; }
+  .hero { padding: 29px 26px 26px; margin-bottom: 16px; min-height: 0; border-radius: 19px; }
+  .hero::before { left: 26px; top: 17px; }
+  .hero > .brand { font-size: 10px; padding-top: 5px; margin: 0; }
+  .hero h1 { font-size: clamp(33px, 7vw, 43px); }
+  .hero p { font-size: 14px; margin-top: 11px; }
+  .hero-art { width: 85%; opacity: .18; }
+  .card { padding: 23px 20px; border-radius: 18px; }
+  .evidence h2 { font-size: 23px; }
+  .seg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .results { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .choice, #reset, .track i { transition: none; }
+}
